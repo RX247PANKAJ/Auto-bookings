@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Auto Rickshaw Booking</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f7f7;
+            padding: 20px;
+        }
+        .box {
+            max-width: 420px;
+            background: #fff;
+            padding: 20px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #00000022;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 6px;
+            border: 1px solid #aaa;
+            font-size: 16px;
+        }
+        button {
+            background: #ff9800;
+            color: white;
+            font-size: 18px;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Auto Rickshaw Booking</h2>
+
+    <label>Your Name</label>
+    <input type="text" id="name" placeholder="Enter your full name" required>
+
+    <label>Your Phone</label>
+    <input type="text" id="phone" placeholder="Enter phone number" required>
+
+    <label>Pickup Location</label>
+    <input type="text" id="pickup" placeholder="Enter pickup location" required>
+
+    <label>Drop Location</label>
+    <input type="text" id="drop" placeholder="Enter drop location" required>
+
+    <button onclick="sendWhatsApp()">Book Auto</button>
+</div>
+
+<script>
+function sendWhatsApp() {
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phone").value;
+    let pickup = document.getElementById("pickup").value;
+    let drop = document.getElementById("drop").value;
+
+    if (!name || !phone || !pickup || !drop) {
+        alert("Please fill all details");
+        return;
+    }
+
+    let msg =
+        "🚕 *New Auto Booking Request* 🚕%0a%0a" +
+        "*Name:* " + name + "%0a" +
+        "*Phone:* " + phone + "%0a" +
+        "*Pickup:* " + pickup + "%0a" +
+        "*Drop:* " + drop + "%0a%0a" +
+        "➡ Please arrange an Auto.";
+
+    // YOUR WHATSAPP NUMBER HERE (with country code)
+    let number = "918788132369";
+
+    let url = "https://wa.me/" + number + "?text=" + msg;
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
